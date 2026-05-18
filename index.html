@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hydroponic Garden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <svg class="header-icon" viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 4C24 4 6 22 6 36C6 46 14 54 24 54C34 54 42 46 42 36C42 22 24 4 24 4Z" fill="#22c55e"/>
+        <path d="M24 24C22 18 15 18 13 24C15 30 21 30 24 24Z" fill="white" opacity="0.75"/>
+        <path d="M24 24C26 18 33 18 35 24C33 30 27 30 24 24Z" fill="white" opacity="0.55"/>
+        <line x1="24" y1="24" x2="24" y2="42" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <h1>Hydroponic Garden</h1>
+      <p>Touch a port to manage your plants</p>
+    </header>
+
+    <main class="bins-container">
+      <div class="bin-card">
+        <h2>Bin 1</h2>
+        <div class="port-grid" id="grid-1"></div>
+      </div>
+      <div class="bin-card">
+        <h2>Bin 2</h2>
+        <div class="port-grid" id="grid-2"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-panel" id="modal-panel">
+      <div class="modal-header">
+        <h3 id="modal-title">Bin 1 - Port 1</h3>
+        <button class="close-btn" id="close-btn" aria-label="Close">&#x2715;</button>
+      </div>
+
+      <label for="plant-type-input">Plant Type</label>
+      <input type="text" id="plant-type-input" placeholder="e.g. Lettuce, Basil, Tomato" autocomplete="off">
+
+      <label for="planted-date-input">Planted Date</label>
+      <input type="date" id="planted-date-input">
+
+      <div class="status-section">
+        <span class="status-label">Status</span>
+        <div class="status-pills">
+          <button class="pill" data-status="growing">
+            <span class="pill-dot"></span>
+            Growing
+          </button>
+          <button class="pill" data-status="partially_harvested">
+            <span class="pill-dot"></span>
+            Partially Harvested
+          </button>
+          <button class="pill" data-status="fully_harvested">
+            <span class="pill-dot"></span>
+            Fully Harvested
+          </button>
+        </div>
+      </div>
+
+      <button class="save-btn" id="save-btn">Save Plant</button>
+      <button class="clear-btn" id="clear-btn">Clear port</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
